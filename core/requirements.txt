@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+httpx
+pydantic
+python-dotenv
+redis
+livekit-agents
+livekit-plugins-openai
+livekit-plugins-silero
+livekit-plugins-deepgram
+opencv-python
+pyautogui
+mss
+pillow
+loguru

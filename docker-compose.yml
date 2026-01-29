@@ -1,0 +1,48 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: vexy-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    networks:
+      - vexy-net
+
+  redis:
+    image: redis:alpine
+    container_name: vexy-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - vexy-net
+
+  livekit:
+    image: livekit/livekit-server:latest
+    container_name: vexy-livekit
+    command: --dev --config /etc/livekit.yaml
+    ports:
+      - "7880:7880"
+      - "7881:7881"
+      - "7882:7882/udp"
+    volumes:
+      - ./infra/livekit.yaml:/etc/livekit.yaml
+    networks:
+      - vexy-net
+
+networks:
+  vexy-net:
+    driver: bridge
+
+volumes:
+  ollama_data:
+  redis_data:
